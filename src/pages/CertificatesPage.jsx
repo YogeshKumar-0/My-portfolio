@@ -1,87 +1,49 @@
 import React from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
-import ThreeDCard from '../components/ThreeDCard';
+import { FiAward } from 'react-icons/fi';
 import Reveal from '../components/Reveal';
 
 const certificateData = [
-  {
-    name: 'IBM Machine Learning Professional Certificate (2026)',
-    url: 'https://coursera.org/',
-    issuer: 'IBM',
-  },
-  {
-    name: 'Software Engineering Specialization, HKUST (Coursera 2025)',
-    url: 'https://coursera.org/verify/specialization/SL67DW63RDI8',
-    issuer: 'HKUST',
-  },
-  {
-    name: 'AWS Academy Data Engineering Virtual Internship, AICTE EduSkills (2024)',
-    url: 'https://coursera.org/',
-    issuer: 'AWS Academy',
-  },
-  {
-    name: 'Oracle Cloud Infrastructure AI Foundations Associate',
-    url: 'https://coursera.org/',
-    issuer: 'Oracle',
-  },
+  { name: 'IBM Machine Learning Professional Certificate (2026)', url: 'https://coursera.org/', issuer: 'IBM' },
+  { name: 'Software Engineering Specialization, HKUST (Coursera 2025)', url: 'https://coursera.org/verify/specialization/SL67DW63RDI8', issuer: 'HKUST' },
+  { name: 'AWS Academy Data Engineering Virtual Internship, AICTE EduSkills (2024)', url: 'https://coursera.org/', issuer: 'AWS Academy' },
+  { name: 'Oracle Cloud Infrastructure AI Foundations Associate', url: 'https://coursera.org/', issuer: 'Oracle' },
 ];
 
-function CertificatesPage() {
+export default function CertificatesPage() {
   return (
-    <div className="max-w-3xl mx-auto pt-10 pb-4 px-6">
-
+    <div className="w-full">
       <Reveal>
-        <div className="flex flex-col items-center mb-12">
-          <span className="text-[#64ffda] uppercase tracking-[0.3em] text-sm font-semibold mb-3">
-            Achievements
-          </span>
-
-          <h2 className="text-4xl md:text-5xl font-extrabold text-center text-gray-100 tracking-tight">
-            Certifications
-          </h2>
-
-          <div className="w-24 h-[3px] bg-gradient-to-r from-[#64ffda] to-blue-500 rounded-full mt-5"></div>
+        <div className="mb-12 flex flex-col items-center text-center">
+          <span className="section-kicker">Achievements</span>
+          <h2 className="section-title mt-3">Certifications</h2>
+          <div className="section-line" />
         </div>
       </Reveal>
 
-      <Reveal delay={0.15}>
-        <div className="space-y-4">
-
-          {certificateData.map((cert, index) => (
+      <div className="mx-auto max-w-3xl space-y-4">
+        {certificateData.map((cert, index) => (
+          <Reveal key={cert.name} delay={index * 0.06}>
             <a
-              key={index}
               href={cert.url}
               target="_blank"
               rel="noreferrer"
-              className="block w-full no-underline group"
+              className="glass-card group flex items-center gap-4 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:shadow-glow sm:p-6"
             >
-              <ThreeDCard>
-
-                <div className="flex justify-between items-center w-full">
-
-                  <div className="flex flex-col space-y-1">
-                    <span className="text-gray-200 group-hover:text-[#64ffda] font-semibold text-[15px] md:text-base transition duration-150">
-                      {cert.name}
-                    </span>
-
-                    <span className="text-xs text-gray-400 font-semibold uppercase tracking-wider">
-                      {cert.issuer}
-                    </span>
-                  </div>
-
-                  <FaExternalLinkAlt className="text-gray-400 group-hover:text-[#64ffda] transition duration-150 w-4 h-4 flex-shrink-0 ml-4" />
-
-                </div>
-
-              </ThreeDCard>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[rgb(var(--accent)/0.1)] text-accent ring-1 ring-[rgb(var(--accent)/0.2)]">
+                <FiAward size={20} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] font-semibold text-[rgb(var(--text))] transition group-hover:text-accent sm:text-base">
+                  {cert.name}
+                </p>
+                <p className="mt-1 text-xs font-medium uppercase tracking-wider text-[rgb(var(--text-muted))]">{cert.issuer}</p>
+              </div>
+              <FaExternalLinkAlt className="shrink-0 text-[rgb(var(--text-muted))] transition group-hover:text-accent" size={14} />
             </a>
-          ))}
-
-        </div>
-      </Reveal>
-
+          </Reveal>
+        ))}
+      </div>
     </div>
   );
 }
-
-export default CertificatesPage;

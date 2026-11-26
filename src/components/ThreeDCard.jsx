@@ -1,29 +1,20 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
-function ThreeDCard({ children }) {
+export default function ThreeDCard({ children, className = '' }) {
   const ref = useRef(null);
-
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['8deg', '-8deg']);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-8deg', '8deg']);
+  const mouseXSpring = useSpring(x, { stiffness: 180, damping: 20 });
+  const mouseYSpring = useSpring(y, { stiffness: 180, damping: 20 });
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['7deg', '-7deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-7deg', '7deg']);
 
   const handleMouseMove = (e) => {
     if (!ref.current) return;
-
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
-    const mouseX = e.clientX - left;
-    const mouseY = e.clientY - top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
+    const rect = ref.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
@@ -36,21 +27,13 @@ function ThreeDCard({ children }) {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        transformStyle: 'preserve-3d',
-        rotateX,
-        rotateY,
-      }}
-      className="relative p-6 md:p-8 bg-[#112240]/60 backdrop-blur-xl border border-white/5 rounded-xl transition-all duration-300 hover:bg-[#112240]/90 hover:border-[#64ffda]/50 hover:shadow-[0_0_30px_rgba(100,255,218,0.15)] w-full group overflow-hidden text-left"
+      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+      className={`glass-card group relative w-full rounded-2xl p-6 transition-shadow duration-300 hover:shadow-glow sm:p-7 ${className}`}
     >
-      {/* Decorative inner glow on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500 bg-gradient-to-br from-[#64ffda]/5 to-transparent"></div>
-
-      <div style={{ transform: 'translateZ(40px)', transformStyle: 'preserve-3d' }} className="relative z-10 w-full">
+      <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-[rgb(var(--accent)/0.08)] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div style={{ transform: 'translateZ(28px)', transformStyle: 'preserve-3d' }} className="relative z-10">
         {children}
       </div>
     </motion.div>
   );
 }
-
-export default ThreeDCard;

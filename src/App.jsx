@@ -1,97 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import SnowBackground from './components/SnowBackground';
-
+import AmbientBackground from './components/SnowBackground';
+import SectionDots from './components/SectionDots';
 import HomePage from './pages/HomePage';
-import ProjectsPage from './pages/ProjectsPage';
-import EducationPage from './pages/EducationPage';
-import SkillsPage from './pages/SkillsPage';
-import CertificatesPage from './pages/CertificatesPage';
-import AboutPage from './pages/AboutPage';
-
 import { useActiveSection } from './components/useActiveSection';
 
+const JourneyPage = lazy(() => import('./pages/JourneyPage'));
+const CapabilitiesPage = lazy(() => import('./pages/CapabilitiesPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProofPage = lazy(() => import('./pages/ProofPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+
+const SECTION_IDS = ['home', 'journey', 'capabilities', 'projects', 'proof', 'contact'];
+
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'dark';
+  const stored = localStorage.getItem('theme');
+  if (stored === 'light' || stored === 'dark') return stored;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export default function App() {
-  const sectionIds = ['home', 'projects', 'education', 'skills', 'certificates', 'about'];
-  //const activeSection = useActiveSection(sectionIds);
-  const activeSection = "home";
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
-  });
+  const activeSection = useActiveSection(SECTION_IDS);
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    if (theme === 'aurora') {
-      document.documentElement.classList.add('aurora');
-    } else {
-      document.documentElement.classList.remove('aurora');
-    }
-
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#07111f' : '#f7fafc');
   }, [theme]);
 
   return (
-    <div className="min-h-screen text-slate-100 relative overflow-x-hidden selection:bg-[#64ffda]/30 selection:text-[#64ffda]">
-      {/* Background canvas layer */}
-      <SnowBackground theme={theme} />
-
-      {/* Synchronized Header Tracker */}
-      <Navbar
-        activeSection={activeSection}
-        theme={theme}
-        setTheme={setTheme}
-      />
-
-      {/* Main Container - max-w aur mx-auto layout widths ko squeeze hone se prevent karega */}
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 md:px-8">
-
-        <div id="home" className="min-h-screen flex items-center pt-8 pb-4">
-          <HomePage />
-        </div>
-
-        <div
-          id="projects"
-          className="py-10 border-t border-slate-800/60"
-        >
-          <ProjectsPage />
-        </div>
-
-        <div
-          id="education"
-          className="py-10 border-t border-slate-800/60"
-        >
-          <EducationPage />
-        </div>
-
-        <div
-          id="skills"
-          className="py-10 border-t border-slate-800/60"
-        >
-          <SkillsPage />
-        </div>
-
-        <div
-          id="certificates"
-          className="py-10 border-t border-slate-800/60"
-        >
-          <CertificatesPage />
-        </div>
-
-        <div
-          id="about"
-          className="py-10 border-t border-slate-800/60 mb-16"
-        >
-          <AboutPage />
-        </div>
+    <div className="grain relative min-h-screen overflow-x-hidden bg-[rgb(var(--bg))] text-[rgb(var(--text))] transition-colors duration-300">
+      <AmbientBackground theme={theme} activeSection={activeSection} />
+      <Navbar activeSection={activeSection} theme={theme} setTheme={setTheme} />
+      <SectionDots activeSection={activeSection} />
+      <main className="relative z-10">
+        <section id="home" className="scroll-mt-24"><HomePage /></section>
+        <Suspense fallback={<div className="py-20" />}>
+          <section id="journey" className="scroll-mt-24"><JourneyPage /></section>
+          <section id="capabilities" className="scroll-mt-24"><CapabilitiesPage /></section>
+          <section id="projects" className="scroll-mt-24"><ProjectsPage /></section>
+          <section id="proof" className="scroll-mt-24"><ProofPage /></section>
+          <section id="contact" className="scroll-mt-24"><ContactPage /></section>
+        </Suspense>
       </main>
-
       <Footer />
     </div>
   );

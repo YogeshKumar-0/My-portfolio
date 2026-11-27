@@ -38,7 +38,7 @@ export default function ProofPage() {
             <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-gradient-to-r from-[rgb(var(--bg))] to-transparent sm:w-24" />
             <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-gradient-to-l from-[rgb(var(--bg))] to-transparent sm:w-24" />
             <div className="animate-marquee gap-8 px-6 sm:gap-12">
-              {loop.map((s, i) => <span key={`${s}-${i}`} className="font-display text-xl font-bold text-[rgb(var(--text-muted)/0.45)] transition hover:text-accent sm:text-2xl">{s}</span>)}
+              {loop.map((s, i) => <span key={`${s}-${i}`} className="font-display text-xl font-bold text-[rgb(var(--text-muted)/0.6)] transition hover:text-accent sm:text-2xl">{s}</span>)}
             </div>
           </div>
         </Reveal>

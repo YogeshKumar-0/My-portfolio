@@ -4,17 +4,17 @@
 
 :root {
   /* Light theme */
-  --bg: 247 250 252;
-  --bg-muted: 237 242 247;
+  --bg: 244 247 251;
+  --bg-muted: 233 238 245;
   --surface: 255 255 255;
   --surface-elevated: 248 250 252;
   --text: 15 23 42;
-  --text-muted: 71 85 105;
-  --border: 226 232 240;
+  --text-muted: 51 65 85;
+  --border: 203 213 225;
   --accent: 15 118 110;
   --accent-soft: 204 251 241;
-  --nav-bg: 247 250 252;
-  --grid: 148 163 184;
+  --nav-bg: 244 247 251;
+  --grid: 100 116 139;
   --shadow: 15 23 42;
   color-scheme: light;
 }
@@ -89,10 +89,10 @@ img {
 
 @layer components {
   .glass-card {
-    @apply bg-surface/70 dark:bg-surface/45 backdrop-blur-xl border border-[rgb(var(--border)/0.55)] shadow-[0_8px_30px_rgb(var(--shadow)/0.08)] dark:shadow-[0_8px_30px_rgb(var(--shadow)/0.35)];
+    @apply bg-surface/90 dark:bg-surface/45 backdrop-blur-xl border border-[rgb(var(--border)/0.7)] shadow-[0_8px_30px_rgb(var(--shadow)/0.08)] dark:shadow-[0_8px_30px_rgb(var(--shadow)/0.35)];
   }
   .bento-card {
-    @apply relative overflow-hidden rounded-3xl border border-[rgb(var(--border)/0.45)] bg-[rgb(var(--surface)/0.55)] dark:bg-[rgb(var(--surface)/0.35)] backdrop-blur-xl;
+    @apply relative overflow-hidden rounded-3xl border border-[rgb(var(--border)/0.65)] bg-[rgb(var(--surface)/0.82)] dark:bg-[rgb(var(--surface)/0.35)] backdrop-blur-xl;
   }
   .section-kicker {
     @apply text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-accent;

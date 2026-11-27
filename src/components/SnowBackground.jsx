@@ -32,7 +32,7 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
         const el = spotlightRef.current;
         if (!el) return;
         const dark = isDarkRef.current;
-        const color = dark ? 'rgba(100,255,218,0.07)' : 'rgba(13,148,136,0.08)';
+        const color = dark ? 'rgba(100,255,218,0.07)' : 'rgba(15,118,110,0.05)';
         el.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, ${color}, transparent 72%)`;
       });
     };
@@ -41,7 +41,7 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
   }, [isMobile]);
   const particlesInit = useCallback(async (engine) => { await loadSlim(engine); }, []);
   const isDark = theme === 'dark';
-  const accent = isDark ? '#64ffda' : '#0d9488';
+  const accent = isDark ? '#64ffda' : '#0f766e';
   const bg = isDark ? '#07111f' : '#f7fafc';
   const tint = SECTION_TINTS[activeSection] || SECTION_TINTS.home;
 
@@ -53,9 +53,9 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
       number: { value: isMobile ? (isDark ? 18 : 12) : (isDark ? 45 : 28), density: { enable: true, area: 1100 } },
       color: { value: accent },
       shape: { type: 'circle' },
-      opacity: { value: isDark ? 0.2 : 0.16 },
+      opacity: { value: isDark ? 0.2 : 0.1 },
       size: { value: { min: 1, max: 2.2 } },
-      links: { enable: !isMobile, distance: 140, color: accent, opacity: isDark ? 0.12 : 0.1, width: 1 },
+      links: { enable: !isMobile, distance: 140, color: accent, opacity: isDark ? 0.12 : 0.06, width: 1 },
       move: { enable: true, speed: isMobile ? 0.25 : 0.35, direction: 'none', outModes: { default: 'out' } },
     },
     interactivity: {
@@ -76,8 +76,8 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
         <div className="absolute bottom-[-10%] left-[30%] h-72 w-72 rounded-full blur-[110px] animate-float transition-[background-color] duration-700" style={{ backgroundColor: orbA, animationDelay: '2s' }} />
         <div className="absolute inset-0 transition-[background] duration-700" style={{ background: `radial-gradient(ellipse at 50% 0%, ${orbA}, transparent 55%)`, opacity: 0.45 }} />
       </div>
-      <div ref={spotlightRef} className="pointer-events-none fixed inset-0 z-[1]" style={{ background: isDark ? 'radial-gradient(600px circle at -9999px -9999px, rgba(100,255,218,0.07), transparent 72%)' : 'radial-gradient(600px circle at -9999px -9999px, rgba(13,148,136,0.08), transparent 72%)' }} />
-      <div className="pointer-events-none fixed inset-0 z-[1] opacity-[0.28] dark:opacity-[0.18]" style={{ backgroundImage: `linear-gradient(rgb(var(--grid) / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid) / 0.08) 1px, transparent 1px)`, backgroundSize: '64px 64px', maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)' }} />
+      <div ref={spotlightRef} className="pointer-events-none fixed inset-0 z-[1]" style={{ background: isDark ? 'radial-gradient(600px circle at -9999px -9999px, rgba(100,255,218,0.07), transparent 72%)' : 'radial-gradient(600px circle at -9999px -9999px, rgba(15,118,110,0.05), transparent 72%)' }} />
+      <div className="pointer-events-none fixed inset-0 z-[1] opacity-[0.16] dark:opacity-[0.18]" style={{ backgroundImage: `linear-gradient(rgb(var(--grid) / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid) / 0.08) 1px, transparent 1px)`, backgroundSize: '64px 64px', maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)' }} />
       <Particles id="ambient-particles" init={particlesInit} className="z-0" options={options} />
     </>
   );

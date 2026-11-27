@@ -209,6 +209,17 @@ User feedback: the first premium pass felt too safe. Requested a unique, fully a
 - **Result**: Navbar active pill/highlight now updates correctly as you scroll through all sections, not just “Start”.
 - **Verification**: `npm run build` passes.
 
+### v15 — Light mode background subtlety (2026-11-27)
+- **Subtler light background effects**: Reduced light-mode grid opacity, particle/link opacity, and spotlight intensity in the ambient background (`src/components/SnowBackground.jsx`).
+- **Accent consistency**: Updated light-mode ambient accent to match the toned-down teal theme.
+- **Verification**: `npm run build` passes.
+
+### v16 — Light mode clarity pass (2026-11-27)
+- **Clearer light tokens**: Increased light-mode contrast by darkening `--text-muted`, strengthening `--border`/`--grid`, and slightly deepening background tones for separation (`src/index.css`).
+- **Clearer cards**: Made `.glass-card`/`.bento-card` more opaque with stronger borders in light mode so content doesn’t wash out.
+- **Text clarity**: Bumped low-opacity marquee text in Proof section for readability (`src/pages/ProofPage.jsx`).
+- **Verification**: `npm run build` passes.
+
 ## How to run
 ```bash
 npm install

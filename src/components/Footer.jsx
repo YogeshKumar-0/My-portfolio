@@ -36,10 +36,10 @@ export default function Footer() {
         </div>
 
         <div className="text-center">
-          <p className="text-sm text-[rgb(var(--text-muted))]">
-            &copy; {new Date().getFullYear()} Yogesh Kumar Mallik. Built with care.
+          <p className="text-lg text-[rgb(var(--text-muted))]">
+            Yogesh Kumar Mallik
           </p>
-          <p className="mt-1 text-xs text-[rgb(var(--text-muted))]">
+          <p className="mt-1 text-sm text-[rgb(var(--text-muted))]">
             Final Year CSE &middot; Software Developer Intern at <span className="text-accent">Nexovian</span>
           </p>
         </div>

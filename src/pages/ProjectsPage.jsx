@@ -68,7 +68,7 @@ function ProjectMockup({ p }) {
         <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full blur-2xl" style={{ background: `${p.accent}22` }} />
         <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-3">
-            <div className="rounded-xl border border-[rgb(var(--border)/0.35)] bg-[rgb(var(--surface)/0.55)] p-4 backdrop-blur">
+            <div className="rounded-xl border border-[rgb(var(--border)/0.35)] bg-[rgb(var(--surface)/0.55)] p-4">
               <div className="flex items-center justify-between">
                 <div className="h-2.5 w-24 rounded bg-[rgb(var(--text-muted)/0.25)]" />
                 <div className="h-5 w-14 rounded-full" style={{ background: `${p.accent}25` }} />
@@ -94,10 +94,10 @@ function ProjectMockup({ p }) {
               <div className="text-[10px] uppercase tracking-[0.2em] text-accent">{p.panel}</div>
               <span className="h-2 w-2 rounded-full animate-pulse" style={{ background: p.accent }} />
             </div>
-            {p.metrics.map((m, i) => (
+            {p.metrics.map((m) => (
               <div key={m.label} className="mb-3 last:mb-0">
                 <div className="mb-1 flex justify-between text-[10px] text-[rgb(var(--text-muted))]"><span>{m.label}</span><span>{m.value}%</span></div>
-                <div className="h-1.5 rounded-full bg-[rgb(var(--border)/0.35)]"><motion.div initial={{ width: 0 }} whileInView={{ width: `${m.value}%` }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.1 }} className="h-full rounded-full" style={{ background: p.accent }} /></div>
+                <div className="h-1.5 rounded-full bg-[rgb(var(--border)/0.35)]"><div className="h-full rounded-full transition-[width] duration-700 ease-out" style={{ width: `${m.value}%`, background: p.accent }} /></div>
               </div>
             ))}
             <div className="mt-4 rounded-lg border border-dashed border-[rgb(var(--border)/0.4)] p-3 text-center text-[11px] text-[rgb(var(--text-muted))]">{p.subtitle}</div>
@@ -109,32 +109,49 @@ function ProjectMockup({ p }) {
 }
 
 function CaseStudy({ p, i }) {
-  const [open, setOpen] = useState(i === 0);
+  const [open, setOpen] = useState(false);
+  const [rendered, setRendered] = useState(false);
+  const toggle = () => setOpen((v) => { const n = !v; if (n) setRendered(true); return n; });
   return (
     <Reveal delay={i * 0.06}>
-      <motion.article layout className="group relative overflow-hidden rounded-[1.75rem] border border-[rgb(var(--border)/0.45)] bg-[rgb(var(--surface)/0.4)] backdrop-blur-xl">
-        <div className={`absolute inset-0 bg-gradient-to-br ${p.color} opacity-0 transition duration-500 group-hover:opacity-100`} />
+      <article className="group relative overflow-hidden rounded-[1.75rem] border border-[rgb(var(--border)/0.45)] bg-[rgb(var(--surface)/0.4)] backdrop-blur-md transition-[border-color] duration-300 hover:border-[rgb(var(--accent)/0.25)]">
+        <div className={`absolute inset-0 bg-gradient-to-br ${p.color} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
         <div className="relative p-5 sm:p-7 lg:p-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={toggle}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }}
+            className="flex cursor-pointer flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"
+            aria-expanded={open}
+          >
             <div className="flex gap-4 sm:gap-6">
               <div className="font-display text-4xl font-bold text-[rgb(var(--text-muted)/0.18)] sm:text-5xl">{p.num}</div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">{p.subtitle}</p>
                 <h3 className="mt-1 font-display text-2xl font-bold text-[rgb(var(--text))] sm:text-3xl lg:text-4xl">{p.title}</h3>
+                <p className="mt-2 text-sm text-[rgb(var(--text-muted))] sm:hidden">{open ? 'Tap to collapse' : 'Tap to view case study'}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <a href={p.codeUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgb(var(--border)/0.65)] text-[rgb(var(--text-muted))] transition hover:border-[rgb(var(--accent)/0.4)] hover:text-accent" aria-label="Code"><FaGithub size={17} /></a>
-              {p.liveUrl !== '#' && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[rgb(var(--accent)/0.12)] text-accent ring-1 ring-[rgb(var(--accent)/0.25)] transition hover:bg-[rgb(var(--accent)/0.18)]" aria-label="Live"><FaExternalLinkAlt size={14} /></a>}
-              <button onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgb(var(--border)/0.55)] text-[rgb(var(--text-muted))] transition hover:text-accent" aria-label="Toggle case study">
-                <motion.span animate={{ rotate: open ? 180 : 0 }}><FiChevronDown size={18} /></motion.span>
-              </button>
+              <a href={p.codeUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgb(var(--border)/0.65)] text-[rgb(var(--text-muted))] transition hover:border-[rgb(var(--accent)/0.4)] hover:text-accent" aria-label="Code"><FaGithub size={17} /></a>
+              {p.liveUrl !== '#' && <a href={p.liveUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[rgb(var(--accent)/0.12)] text-accent ring-1 ring-[rgb(var(--accent)/0.25)] transition hover:bg-[rgb(var(--accent)/0.18)]" aria-label="Live"><FaExternalLinkAlt size={14} /></a>}
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgb(var(--border)/0.55)] text-[rgb(var(--text-muted))] transition group-hover:text-accent" aria-hidden="true">
+                <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}><FiChevronDown size={18} /></motion.span>
+              </span>
             </div>
           </div>
 
           <AnimatePresence initial={false}>
-            {open && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35 }} className="overflow-hidden">
+            {open && rendered && (
+              <motion.div
+                key="content"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                className="overflow-hidden"
+              >
                 <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_1fr]">
                   <ProjectMockup p={p} />
                   <div className="grid gap-3 content-start">
@@ -160,7 +177,7 @@ function CaseStudy({ p, i }) {
             {p.tags.map((t) => <span key={t} className="rounded-lg border border-[rgb(var(--border)/0.5)] bg-[rgb(var(--bg)/0.35)] px-3 py-1.5 text-xs font-medium text-[rgb(var(--text-muted))]">{t}</span>)}
           </div>
         </div>
-      </motion.article>
+      </article>
     </Reveal>
   );
 }

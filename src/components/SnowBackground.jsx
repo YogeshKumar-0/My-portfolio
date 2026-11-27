@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Particles from 'react-tsparticles';
 import { loadSlim } from 'tsparticles-slim';
 
@@ -12,8 +12,10 @@ const SECTION_TINTS = {
 };
 
 export default function AmbientBackground({ theme, activeSection = 'home' }) {
-  const [mouse, setMouse] = useState({ x: -9999, y: -9999 });
+  const spotlightRef = useRef(null);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches);
+  const isDarkRef = useRef(theme === 'dark');
+  isDarkRef.current = theme === 'dark';
   useEffect(() => {
     const mql = window.matchMedia('(max-width: 768px)');
     const onChange = (e) => setIsMobile(e.matches);
@@ -22,18 +24,26 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
   }, []);
   useEffect(() => {
     if (isMobile) return;
-    const onMove = (e) => setMouse({ x: e.clientX, y: e.clientY });
+    let raf = 0;
+    const onMove = (e) => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const el = spotlightRef.current;
+        if (!el) return;
+        const dark = isDarkRef.current;
+        const color = dark ? 'rgba(100,255,218,0.07)' : 'rgba(13,148,136,0.08)';
+        el.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, ${color}, transparent 72%)`;
+      });
+    };
     window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
+    return () => { window.removeEventListener('mousemove', onMove); if (raf) window.cancelAnimationFrame(raf); };
   }, [isMobile]);
   const particlesInit = useCallback(async (engine) => { await loadSlim(engine); }, []);
   const isDark = theme === 'dark';
   const accent = isDark ? '#64ffda' : '#0d9488';
   const bg = isDark ? '#07111f' : '#f7fafc';
   const tint = SECTION_TINTS[activeSection] || SECTION_TINTS.home;
-  const spotlight = isDark
-    ? `radial-gradient(600px circle at ${mouse.x}px ${mouse.y}px, rgba(100,255,218,0.07), transparent 72%)`
-    : `radial-gradient(600px circle at ${mouse.x}px ${mouse.y}px, rgba(13,148,136,0.08), transparent 72%)`;
 
   const options = useMemo(() => ({
     fullScreen: { enable: true, zIndex: 0 },
@@ -66,7 +76,7 @@ export default function AmbientBackground({ theme, activeSection = 'home' }) {
         <div className="absolute bottom-[-10%] left-[30%] h-72 w-72 rounded-full blur-[110px] animate-float transition-[background-color] duration-700" style={{ backgroundColor: orbA, animationDelay: '2s' }} />
         <div className="absolute inset-0 transition-[background] duration-700" style={{ background: `radial-gradient(ellipse at 50% 0%, ${orbA}, transparent 55%)`, opacity: 0.45 }} />
       </div>
-      <div className="pointer-events-none fixed inset-0 z-[1]" style={{ background: spotlight }} />
+      <div ref={spotlightRef} className="pointer-events-none fixed inset-0 z-[1]" style={{ background: isDark ? 'radial-gradient(600px circle at -9999px -9999px, rgba(100,255,218,0.07), transparent 72%)' : 'radial-gradient(600px circle at -9999px -9999px, rgba(13,148,136,0.08), transparent 72%)' }} />
       <div className="pointer-events-none fixed inset-0 z-[1] opacity-[0.28] dark:opacity-[0.18]" style={{ backgroundImage: `linear-gradient(rgb(var(--grid) / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid) / 0.08) 1px, transparent 1px)`, backgroundSize: '64px 64px', maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)' }} />
       <Particles id="ambient-particles" init={particlesInit} className="z-0" options={options} />
     </>

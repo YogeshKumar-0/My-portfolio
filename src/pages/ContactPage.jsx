@@ -17,11 +17,13 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <div className="bento-card relative h-full p-7 sm:p-10">
-              <div className="absolute top-0 right-0 h-64 w-64 rounded-full bg-[rgb(var(--accent)/0.08)] blur-3xl" />
+            <div className="bento-card relative h-full p-5 sm:p-10 overflow-visible">
+              <div className="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none">
+                <div className="absolute top-0 right-0 h-64 w-64 rounded-full bg-[rgb(var(--accent)/0.08)] blur-3xl" />
+              </div>
               <div className="relative">
                 <span className="section-kicker">The Next Chapter</span>
-                <h2 className="mt-4 font-display text-[3.25rem] font-bold leading-[0.95] tracking-tight text-[rgb(var(--text))] sm:text-[4rem] lg:text-[5.5rem]">
+                <h2 className="mt-4 font-display text-[2.75rem] font-bold leading-[0.95] tracking-tight text-[rgb(var(--text))] sm:text-[4rem] lg:text-[5.5rem]">
                   Let's build something <span className="text-gradient">worth remembering.</span>
                 </h2>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-[rgb(var(--text-muted))] sm:text-lg">
@@ -42,12 +44,12 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-1 lg:gap-4">
               {socials.map((s) => (
-                <motion.a key={s.label} href={s.href} target="_blank" rel="noreferrer" whileHover={{ y: -3 }} className="bento-card group flex flex-col items-center gap-2 p-4 text-center sm:flex-row sm:gap-4 sm:p-5 sm:text-left lg:p-6">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[rgb(var(--accent)/0.1)] text-accent ring-1 ring-[rgb(var(--accent)/0.2)] transition group-hover:bg-[rgb(var(--accent)/0.16)] sm:h-12 sm:w-12">{s.icon}</div>
+                <motion.a key={s.label} href={s.href} target="_blank" rel="noreferrer" whileHover={{ y: -3 }} className="bento-card group flex flex-col items-center gap-2 p-3 text-center sm:flex-row sm:gap-4 sm:p-5 sm:text-left lg:p-6">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[rgb(var(--accent)/0.1)] text-accent ring-1 ring-[rgb(var(--accent)/0.2)] transition group-hover:bg-[rgb(var(--accent)/0.16)] sm:h-12 sm:w-12">{s.icon}</div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[rgb(var(--text))] sm:text-base">{s.label}</p>
+                    <p className="text-xs font-semibold text-[rgb(var(--text))] sm:text-base">{s.label}</p>
                     <p className="hidden truncate text-sm text-[rgb(var(--text-muted))] sm:block">{s.handle}</p>
                   </div>
                   <FiArrowUpRight className="hidden shrink-0 text-[rgb(var(--text-muted))] transition group-hover:text-accent sm:block" />

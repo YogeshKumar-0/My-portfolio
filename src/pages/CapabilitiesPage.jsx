@@ -58,10 +58,10 @@ export default function CapabilitiesPage() {
           </div>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
           {caps.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.06} className={c.span}>
-              <motion.div whileHover={{ y: -5 }} className="bento-card group h-full p-6 sm:p-7">
+              <motion.div whileHover={{ y: -5 }} className="bento-card group h-full p-5 sm:p-7">
                 <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[rgb(var(--accent)/0.08)] blur-2xl transition duration-500 group-hover:bg-[rgb(var(--accent)/0.16)]" />
                 <div className="relative">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[rgb(var(--accent)/0.1)] text-accent ring-1 ring-[rgb(var(--accent)/0.2)]">{c.icon}</div>
@@ -80,9 +80,9 @@ export default function CapabilitiesPage() {
         </div>
 
         <Reveal delay={0.15}>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-3">
             {principles.map((p) => (
-              <div key={p.text} className="flex items-center gap-3 rounded-2xl border border-[rgb(var(--border)/0.4)] bg-[rgb(var(--surface)/0.3)] px-4 py-3 text-sm font-medium text-[rgb(var(--text-muted))]">
+              <div key={p.text} className="flex items-center gap-2.5 rounded-2xl border border-[rgb(var(--border)/0.4)] bg-[rgb(var(--surface)/0.3)] px-3 py-2.5 text-xs font-medium text-[rgb(var(--text-muted))] sm:gap-3 sm:px-4 sm:py-3 sm:text-sm">
                 <span className="text-accent shrink-0">{p.icon}</span><span className="leading-snug">{p.text}</span>
               </div>
             ))}

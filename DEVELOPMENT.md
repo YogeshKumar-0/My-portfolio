@@ -169,6 +169,41 @@ User feedback: the first premium pass felt too safe. Requested a unique, fully a
 - **Spacing/polish**: Small mobile spacing/typography refinements in hero and journey layouts.
 - **Verification**: `npm run build` passes.
 
+### v8 — Smoothness and mobile fixes (2026-11-27)
+- **Project case study interaction**: Entire project header is now clickable/keyboard-accessible to expand/collapse; arrow-only toggle removed (`src/pages/ProjectsPage.jsx`).
+- **Smoother expand animation**: Replaced height-auto AnimatePresence animation with CSS grid-template-rows transition for smoother, less janky open/close; removed `layout` thrash from case study cards.
+- **Journey timeline mobile fix**: Re-aligned timeline line/nodes and padding to prevent clipping on small screens; changed hover motion from horizontal `x` shift to vertical `y` lift for safer mobile behavior (`src/pages/JourneyPage.jsx`).
+- **Mobile layout polish**: Hero CTA row now wraps safely on small screens; contact social cards tightened for 3-column mobile layout; reduced backdrop blur on mobile bento/glass cards for better scroll performance (`src/pages/HomePage.jsx`, `src/pages/ContactPage.jsx`, `src/index.css`).
+- **Section title scale verified**: Rebuilt and confirmed `.section-title` renders at `3.25rem` mobile up to `5.5rem` desktop in built CSS; Contact heading matches.
+- **Verification**: `npm run build` passes.
+
+### v9 — Contact cut-off, mobile scroll length, desktop project lag (2026-11-27)
+- **Contact "Next Chapter" cut-off fixed**: Moved blur blob into an inner `overflow-hidden` wrapper and set the card to `overflow-visible`; reduced mobile padding/font to prevent clipping on small screens (`src/pages/ContactPage.jsx`).
+- **Mobile vertical scroll reduced**: Proof skill groups now use a 2-column mobile grid with tighter padding/gaps; certifications cards compacted; Capabilities uses 2-column layout from `sm` and tighter mobile card/principle spacing (`src/pages/ProofPage.jsx`, `src/pages/CapabilitiesPage.jsx`).
+- **Desktop project lag reduced**: Lowered project card blur (`backdrop-blur-xl` → `backdrop-blur-md`) and limited hover transition to opacity only (`src/pages/ProjectsPage.jsx`). Optimized ambient spotlight to update via DOM/ref + rAF instead of React state on every mousemove, preventing full background rerenders on desktop (`src/components/SnowBackground.jsx`).
+- **Verification**: `npm run build` passes.
+
+### v10 — Project cards default closed + smoother desktop expand (2026-11-27)
+- **All project cards closed by default**: Removed initial open state; all three case studies now use tap/click-to-open (`src/pages/ProjectsPage.jsx`).
+- **Expand animation tuned**: Clean AnimatePresence height+opacity animation (no article layout thrash), with lighter card effects for smoother desktop interaction.
+- **Verification**: `npm run build` passes.
+
+### v11 — Desktop project open lag reduction (2026-11-27)
+- **Lazy content mount**: Project case study content (mockup/details) renders only after first open, reducing DOM/paint cost while keeping close animation smooth (`src/pages/ProjectsPage.jsx`).
+- **Lighter expand path**: Replaced height-auto animation with 300ms grid-template-rows transition + inner opacity fade; added `will-change-[grid-template-rows]`.
+- **Lighter mockup**: Removed inner mockup `backdrop-blur` and replaced framer-motion `whileInView` bar animations with simple CSS width transitions.
+- **Verification**: `npm run build` passes.
+
+### v12 — Fully layout-free project expand (2026-11-27)
+- **No height/grid animation**: Project case studies now expand/collapse with instant layout + GPU-composited opacity/translate fade (AnimatePresence), eliminating desktop layout-animation lag (`src/pages/ProjectsPage.jsx`).
+- **Default state**: All project cards remain closed by default; tap/click to open.
+- **Verification**: `npm run build` passes.
+
+### v13 — Light mode text/accent tuning (2026-11-27)
+- **Toned down light-mode brightness**: Darkened light theme accent from teal-600 to teal-700 for better readability and less visual harshness (`src/index.css`).
+- **Gradient/line softened in light mode**: Added light-mode overrides for `.text-gradient` and `.section-line` to use deeper teal/cyan tones instead of bright sky accents.
+- **Verification**: `npm run build` passes.
+
 ## How to run
 ```bash
 npm install

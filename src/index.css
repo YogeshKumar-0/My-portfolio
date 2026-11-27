@@ -11,7 +11,7 @@
   --text: 15 23 42;
   --text-muted: 71 85 105;
   --border: 226 232 240;
-  --accent: 13 148 136;
+  --accent: 15 118 110;
   --accent-soft: 204 251 241;
   --nav-bg: 247 250 252;
   --grid: 148 163 184;
@@ -106,6 +106,12 @@ img {
   .text-gradient {
     @apply bg-gradient-to-r from-accent via-sky-400 to-accent bg-clip-text text-transparent;
   }
+  html:not(.dark) .text-gradient {
+    background-image: linear-gradient(to right, rgb(15 118 110), rgb(14 116 144), rgb(15 118 110));
+  }
+  html:not(.dark) .section-line {
+    background-image: linear-gradient(to right, rgb(15 118 110), rgb(14 116 144));
+  }
   .grain::before {
     content: '';
     position: absolute;
@@ -113,6 +119,13 @@ img {
     pointer-events: none;
     opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-card, .glass-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 }
 

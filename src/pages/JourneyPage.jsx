@@ -38,14 +38,14 @@ export default function JourneyPage() {
             </div>
           </Reveal>
 
-          <div className="relative pl-8 sm:pl-10 lg:pl-12">
-            <div className="absolute left-3 top-2 bottom-2 w-px bg-[rgb(var(--border)/0.4)] sm:left-4" />
-            <motion.div style={{ height: lineHeight }} className="absolute left-3 top-2 w-px bg-gradient-to-b from-accent via-accent/70 to-transparent sm:left-4" />
+          <div className="relative pl-11 sm:pl-12 lg:pl-14">
+            <div className="absolute left-5 top-2 bottom-2 w-px bg-[rgb(var(--border)/0.4)]" />
+            <motion.div style={{ height: lineHeight }} className="absolute left-5 top-2 w-px bg-gradient-to-b from-accent via-accent/70 to-transparent" />
             <div className="space-y-5 sm:space-y-6">
               {milestones.map((m, i) => (
                 <Reveal key={m.title} delay={i * 0.04}>
-                  <motion.article whileHover={{ x: 4 }} className={`relative bento-card p-5 sm:p-6 ${m.current ? 'ring-1 ring-[rgb(var(--accent)/0.3)] shadow-glow' : ''}`}>
-                    <div className="absolute -left-[2.45rem] top-6 flex h-9 w-9 items-center justify-center rounded-xl border border-[rgb(var(--accent)/0.35)] bg-[rgb(var(--bg))] text-accent shadow-[0_0_0_6px_rgb(var(--bg))] sm:-left-[2.95rem] lg:-left-[3.45rem]">
+                  <motion.article whileHover={{ y: -3 }} className={`relative bento-card p-5 sm:p-6 ${m.current ? 'ring-1 ring-[rgb(var(--accent)/0.3)] shadow-glow' : ''}`}>
+                    <div className="absolute -left-[2.625rem] top-6 flex h-9 w-9 items-center justify-center rounded-xl border border-[rgb(var(--accent)/0.35)] bg-[rgb(var(--bg))] text-accent shadow-[0_0_0_6px_rgb(var(--bg))] sm:-left-[2.875rem] lg:-left-[3.375rem]">
                       {m.icon}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 mb-3">

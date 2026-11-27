@@ -56,7 +56,7 @@ export default function HomePage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="min-w-0">
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[rgb(var(--border)/0.6)] bg-[rgb(var(--surface)/0.45)] px-2.5 py-1 text-[10px] font-medium text-[rgb(var(--text-muted))] backdrop-blur sm:px-4 sm:py-2 sm:text-xs">
               <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent sm:h-2.5 sm:w-2.5" /></span>
-              <span className="truncate">Available for opportunities · Nexovian</span>
+              <span className="truncate">Available for opportunities</span>
             </div>
             <p className="mt-4 font-mono text-[11px] text-accent sm:mt-7 sm:text-base">{"// full-stack developer & builder"}</p>
             <h1 className="mt-2 font-display text-[clamp(2.2rem,10.5vw,6.8rem)] font-bold leading-[0.9] tracking-[-0.045em] text-[rgb(var(--text))] sm:mt-3">
@@ -85,13 +85,13 @@ export default function HomePage() {
             <p className="max-w-2xl text-sm leading-relaxed text-[rgb(var(--text-muted))] sm:text-lg">
               I build digital products where <span className="text-[rgb(var(--text))] font-medium">clean engineering</span> meets <span className="text-[rgb(var(--text))] font-medium">bold interface</span>. From scalable backends to interactive frontends — I turn ideas into experiences people remember.
             </p>
-            <div className="mt-5 flex flex-nowrap items-center gap-2 sm:gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
               <Magnetic className="shrink-0">
-                <button onClick={() => go('projects')} className="group inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2.5 text-xs font-semibold text-slate-950 transition hover:shadow-glow sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm">
+                <button onClick={() => go('projects')} className="group inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:shadow-glow sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm">
                   <span className="sm:hidden">Projects</span><span className="hidden sm:inline">View case studies</span> <FiArrowDown className="transition group-hover:translate-y-0.5" size={16} />
                 </button>
               </Magnetic>
-              <a href="/Yogesh_Kumar_Mallik_Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[rgb(var(--border)/0.7)] bg-[rgb(var(--surface)/0.35)] px-3 py-2.5 text-xs font-semibold text-[rgb(var(--text))] transition hover:border-[rgb(var(--accent)/0.4)] hover:text-accent sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm">
+              <a href="/Yogesh_Kumar_Mallik_Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[rgb(var(--border)/0.7)] bg-[rgb(var(--surface)/0.35)] px-4 py-2.5 text-xs font-semibold text-[rgb(var(--text))] transition hover:border-[rgb(var(--accent)/0.4)] hover:text-accent sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm">
                 <FiDownload size={15} /> Resume
               </a>
               <a href="https://github.com/YogeshKumar-0" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgb(var(--border)/0.7)] bg-[rgb(var(--surface)/0.35)] text-[rgb(var(--text-muted))] transition hover:border-[rgb(var(--accent)/0.4)] hover:text-accent sm:h-[50px] sm:w-[50px] sm:rounded-2xl" aria-label="GitHub"><FiGithub size={18} /></a>

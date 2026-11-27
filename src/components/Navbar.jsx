@@ -45,7 +45,7 @@ export default function Navbar({ activeSection, theme, setTheme }) {
               <span className="absolute inset-0 bg-gradient-to-br from-[rgb(var(--accent)/0.2)] to-transparent opacity-0 transition group-hover:opacity-100" />
               YM
             </span>
-            <span className="hidden sm:inline">Yogesh<span className="text-accent">.dev</span></span>
+            <span className="hidden sm:inline">YOGESH MALLIK</span>
           </button>
 
           <div className="hidden items-center gap-1 md:flex">

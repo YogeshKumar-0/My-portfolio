@@ -204,6 +204,11 @@ User feedback: the first premium pass felt too safe. Requested a unique, fully a
 - **Gradient/line softened in light mode**: Added light-mode overrides for `.text-gradient` and `.section-line` to use deeper teal/cyan tones instead of bright sky accents.
 - **Verification**: `npm run build` passes.
 
+### v14 — Active section/nav highlight fix (2026-11-27)
+- **Lazy-section observation**: Updated `useActiveSection` to attach IntersectionObservers when sections mount later (lazy-loaded pages), using a MutationObserver until all section IDs are observed (`src/components/useActiveSection.js`).
+- **Result**: Navbar active pill/highlight now updates correctly as you scroll through all sections, not just “Start”.
+- **Verification**: `npm run build` passes.
+
 ## How to run
 ```bash
 npm install
